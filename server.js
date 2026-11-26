@@ -96,7 +96,31 @@ app.put("/alunos/:id", (req, res) => {
     res.status(200).json(alunos[indice]);
 });
 
+
+//PATCH
+app.put("/alunos/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const indice = alunos.findIndex(a => a.id === id);
+
+    if(indice === -1) {
+        return res.status(404).json({
+            mensagem: "Aluno não encontrado"
+        });
+    }} ) 
+
+    const {nome, email, turma } = req.body;
+
+    // alunos[indice] = {
+        // ...alunos[indice],
+        // nome: nome ?? alunos[indice].nome,
+        // email: email ?? alunos[indice].email,
+        // turma: turma ?? alunos[indice].turma
+  //  }; 
+
+
 //DELETE - Excluir aluno - desafio montar estrutura
+
 app.delete("/alunos/:id", (req, res) => {
     const id = Number(req.params.id);
 
